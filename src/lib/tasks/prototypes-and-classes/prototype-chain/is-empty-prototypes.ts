@@ -5,7 +5,11 @@ export const isEmptyPrototypes: AlgorithmTask = {
   description: `Реализуйте две функции:
 
 - \`isEmpty(object)\` проверяет только собственные свойства объекта;
-- \`isEmptyWithProtos(object)\` проверяет объект и всю его цепочку прототипов, но не учитывает свойства \`Object.prototype\`.`,
+- \`isEmptyWithProtos(object)\` проверяет объект и всю его цепочку прототипов, но не учитывает свойства \`Object.prototype\`.
+
+Верните \`true\`, если свойств нет, иначе \`false\`. Например, у \`Object.create({ x: 1 })\` нет собственных ключей, но есть унаследованный \`x\`. Первая функция вернёт \`true\`, вторая — \`false\`.
+
+Собственные ключи можно получить через \`Reflect.ownKeys(object)\`. Перейти к следующему объекту поможет \`Object.getPrototypeOf(object)\`. Остановитесь, когда дойдёте до \`null\` или \`Object.prototype\`.`,
   starterCode: `function isEmpty(object) {
 
 }

@@ -2,7 +2,9 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const uniqueSet: AlgorithmTask = {
   kind: 'algorithm', slug: 'unique-set', title: 'Уникальные значения', language: 'javascript',
-  description: `Реализуйте \`unique(values)\` с помощью \`Set\`. Верните новый массив без повторов, сохранив порядок первого появления элементов. Исходный массив не изменяйте.`,
+  description: `Реализуйте \`unique(values)\` с помощью \`Set\`. Верните новый массив без повторов, сохранив порядок первого появления элементов. Исходный массив не изменяйте.
+
+Например, \`unique([3, 1, 3, '1'])\` даёт \`[3, 1, '1']\`. Число и строка — разные значения. Конструктор \`new Set(values)\` создаёт коллекцию уникальных значений. Вернуть их в виде массива поможет \`Array.from(коллекция)\`.`,
   starterCode: `function unique(values) {
 
 }

@@ -5,20 +5,37 @@ export const defaultTo: AlgorithmTask = {
   slug: 'default-to',
   title: 'Default To',
   language: 'javascript',
-  description: `Реализуйте функцию defaultTo, которая принимает значение первым аргументом и его значение по-умолчанию вторым. Если первое значение null, NaN или undefined, то должно быть возвращено значение по-умолчанию. Если нет, то нужно вернуть само значение (первый аргумент).
-
-Пример:
+  description: `Верните запасное значение \`defaultValue\`, только когда \`value\` равно \`null\`, \`undefined\` или \`NaN\`. Во всех остальных случаях верните само \`value\` без преобразований.
 
 \`\`\`js
-console.log(defaultTo(1, 10)); // 1;
-console.log(defaultTo(undefined, 10)); // 10;
+defaultTo(null, 10)      // 10
+defaultTo(undefined, 10) // 10
+defaultTo(NaN, 10)       // 10
+defaultTo('текст', 10)   // 'текст'
+defaultTo(false, 10)     // false
+defaultTo('', 10)        // ''
+defaultTo(0, 10)         // 0
 \`\`\`
-`,
-  starterCode: `const defaultTo = (value, defaultValue) => {
 
-};
+**Допишите два условия по образцу.** Первый блок уже обрабатывает \`null\`. В скобках после \`if\` стоит проверка. Если она верна, \`return\` сразу отдаёт запасное значение и завершает вызов.
+
+- Для \`undefined\` используйте строгое сравнение \`===\`, как в первом блоке.
+- Для \`NaN\` есть готовая проверка \`Number.isNaN(value)\`. Она даёт \`true\` только для самого \`NaN\`. Преобразовывать строки в числа здесь не нужно.`,
+  starterCode: `function defaultTo(value, defaultValue) {
+  if (value === null) {
+    return defaultValue;
+  }
+  // Добавьте такие же блоки для undefined и NaN.
+
+  return value;
+}
+
+console.log(defaultTo(undefined, 10)); // 10
+console.log(defaultTo(0, 10)); // 0
 `,
   tests: [
+    { name: 'false сохраняется', fn: 'defaultTo', input: [false, 10], expected: false },
+    { name: 'Пустая строка сохраняется', fn: 'defaultTo', input: ['', 10], expected: '' },
     { name: "defaultTo('text', 'X') → 'text'", fn: 'defaultTo', input: ['text', 'X'], expected: 'text' },
     {
       name: "defaultTo(1, 10) → 1",

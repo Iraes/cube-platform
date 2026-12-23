@@ -4,7 +4,9 @@ export const sumFileSizes: AlgorithmTask = {
   kind: 'algorithm', slug: 'sum-file-sizes', title: 'Сумма размеров файлов', language: 'javascript',
   description: `Реализуйте \`sumFileSizes(first, second, getFileSize, onDone)\`. Функция \`getFileSize(name, callback)\` асинхронно передаёт размер одного файла. Получите размеры обоих файлов и вызовите \`onDone\` ровно один раз с их суммой. Порядок завершения запросов заранее неизвестен.
 
-Служебная функция проверки создаёт асинхронное хранилище — не изменяйте её.`,
+Служебная функция проверки создаёт асинхронное хранилище — не изменяйте её.
+
+Например, для размеров 7 и 5 ожидается один вызов \`onDone(12)\`. Вызов \`getFileSize(first, callback)\` позже передаст в \`callback\` число. Можно запросить второй размер из первого колбэка или запустить оба запроса и считать готовые ответы. Нулевой размер тоже считается полученным.`,
   starterCode: `function sumFileSizes(first, second, getFileSize, onDone) {
 
 }

@@ -1,19 +1,32 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const wrapInTag: AlgorithmTask = {
   kind: 'algorithm', slug: 'wrap-in-tag', title: 'Обернуть в тег', language: 'javascript',
-  description: `Ступенька к задаче \`Wrap in paragraph\`. Реализуйте \`wrapInTag(tag, text)\`: верните текст, обёрнутый в указанный тег.
-
-Собирать строку сложением кавычек и плюсов неудобно и легко ошибиться. Шаблонная строка в обратных апострофах читается куда лучше — значение подставляется через \`\${...}\`:
+  description: `Соберите строку из открывающего тега, текста и закрывающего тега. В \`tag\` приходит имя без скобок. В закрывающем теге перед именем поставьте \`/\`. Сохраните текст и все его пробелы.
 
 \`\`\`js
-wrapInTag('p', 'Привет'); // '<p>Привет</p>'
-wrapInTag('h1', 'Заголовок'); // '<h1>Заголовок</h1>'
+wrapInTag('h1', 'Привет')
+// '<h1>Привет</h1>'
+wrapInTag('span', '')
+// '<span></span>'
 \`\`\`
 
-Дальше останется применить это к каждой строке текста.`,
-  starterCode: `function wrapInTag(tag, text) {
+Запишите результат в \`result\`. В шаблонной строке между обратными кавычками конструкция \`\${имя}\` подставляет значение переменной. Например,
 
+\`\`\`js
+const name = 'Аня';
+const message = \`Привет, \${name}!\`;
+// 'Привет, Аня!'
+\`\`\`
+
+Здесь имя тега понадобится дважды, а текст — один раз.`,
+  starterCode: `function wrapInTag(tag, text) {
+  let result;
+  // Соберите строку из tag и text.
+
+  return result;
 }
+
+console.log(wrapInTag('p', 'Привет')); // '<p>Привет</p>'
 `,
   tests: [
     { name: "wrapInTag('p', 'Привет') → '<p>Привет</p>'", fn: 'wrapInTag', input: ['p', 'Привет'], expected: '<p>Привет</p>' },

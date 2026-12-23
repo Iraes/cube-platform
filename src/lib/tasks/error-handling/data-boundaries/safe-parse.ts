@@ -2,7 +2,7 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const safeParse: AlgorithmTask = {
   kind: 'algorithm', slug: 'safe-parse', title: 'Безопасный разбор JSON', language: 'javascript',
-  description: `Ступенька к «Счётчику в хранилище». Там разбор JSON — только часть работы; здесь он весь.
+  description: `Разминка перед задачей «Счётчик в хранилище». Здесь нужно только разобрать строку с данными.
 
 Реализуйте \`safeParse(text, fallback)\`: разберите строку и верните результат. Если строка повреждена и \`JSON.parse\` выбросил ошибку, верните \`fallback\`.
 

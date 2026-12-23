@@ -1,7 +1,7 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const arrowBasics: AlgorithmTask = {
   kind: 'algorithm', slug: 'arrow-basics', title: 'Стрелочный синтаксис', language: 'javascript',
-  description: `Ступенька к «Фабрике множителей». Там стрелочная функция возвращает другую стрелочную функцию — а это сразу два новых понятия. Сначала разберёмся с самим синтаксисом.
+  description: `Разминка перед задачей «Фабрика множителей». Сначала потренируйтесь записывать функции со стрелкой.
 
 Допишите три стрелочные функции:
 

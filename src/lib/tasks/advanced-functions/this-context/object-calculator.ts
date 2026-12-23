@@ -7,7 +7,16 @@ export const objectCalculator: AlgorithmTask = {
 - \`sum()\` возвращает сумму сохранённых значений;
 - \`mul()\` возвращает произведение.
 
-Используйте \`this\`. Служебную функцию \`checkCalculator\` не изменяйте.`,
+Используйте \`this\`. Служебную функцию \`checkCalculator\` не изменяйте.
+
+До первого вызова \`read\` используйте числа из \`initialA\` и \`initialB\`. После вызова оба значения заменяются.
+
+\`\`\`js
+const calc = createObjectCalculator(2, 3);
+calc.sum() // 5
+calc.read(4, 5);
+calc.mul() // 20
+\`\`\``,
   starterCode: `function createObjectCalculator(initialA, initialB) {
 
 }

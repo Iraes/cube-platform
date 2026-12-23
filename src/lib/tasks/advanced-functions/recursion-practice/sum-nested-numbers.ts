@@ -1,7 +1,7 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const sumNestedNumbers: AlgorithmTask = {
   kind: 'algorithm', slug: 'sum-nested-numbers', title: 'Сумма во вложенных массивах', language: 'javascript',
-  description: `Ступенька к \`Get String Count\`. Здесь только массивы и числа — объектов пока нет.
+  description: `Разминка перед задачей «Get String Count». Во вложенных массивах встречаются только числа и другие массивы.
 
 Реализуйте \`sumNested(values)\`: сложите все числа, на какой бы глубине вложенности они ни лежали.
 

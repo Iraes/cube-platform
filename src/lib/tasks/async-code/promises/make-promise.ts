@@ -2,7 +2,7 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const makePromise: AlgorithmTask = {
   kind: 'algorithm', slug: 'make-promise', title: 'Создать промис вручную', language: 'javascript',
-  description: `Ступенька к «Своей Promise.all» и «Своей Promise.race». Чтобы написать их, нужно уметь создавать промис самому — этим и займёмся.
+  description: `Разминка перед задачами на Promise.all и Promise.race. Сначала создайте один промис.
 
 Реализуйте \`makePromise(value, shouldFail, delay)\`: верните промис, который через \`delay\` миллисекунд **разрешается** значением \`value\`, а если \`shouldFail\` истинно — **отклоняется** с \`new Error(value)\`.
 

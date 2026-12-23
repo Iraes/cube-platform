@@ -2,7 +2,7 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const toPositiveNumber: AlgorithmTask = {
   kind: 'algorithm', slug: 'to-positive-number', title: 'Бросить свою ошибку', language: 'javascript',
-  description: `Ступенька к задаче «Массив в CSV». Прежде чем перехватывать ошибки, научимся их бросать.
+  description: `Разминка перед задачей «Массив в CSV». Научимся сообщать об ошибках разного типа.
 
 Реализуйте \`toPositiveNumber(value)\`:
 

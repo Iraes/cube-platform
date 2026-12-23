@@ -2,7 +2,17 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const promisesInSeries: AlgorithmTask = {
   kind: 'algorithm', slug: 'promises-in-series', title: 'Промисы последовательно', language: 'javascript',
-  description: `Реализуйте \`promisesInSeries(asyncFns)\`. Вызывайте функции строго последовательно: следующая стартует только после завершения предыдущей и получает её результат. Верните промис с последним результатом. Вызов без аргумента должен разрешиться значением \`undefined\`.`,
+  description: `Реализуйте \`promisesInSeries(asyncFns)\`. Вызывайте функции строго последовательно: следующая стартует только после завершения предыдущей и получает её результат. Верните промис с последним результатом. Вызов без аргумента должен разрешиться значением \`undefined\`.
+
+В \`asyncFns\` лежат функции, которые ещё предстоит вызвать. Первая получает \`undefined\`. Для пустого массива результат тоже \`undefined\`. В цикле \`for...of\` дождитесь каждого вызова через \`await\` и передайте полученное значение дальше.
+
+\`\`\`js
+const steps = [
+  async () => 3,
+  async (x) => x * 2
+];
+// await promisesInSeries(steps) даст 6
+\`\`\``,
   starterCode: `async function promisesInSeries(asyncFns = []) {
 
 }

@@ -1,9 +1,17 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const partitionTask: AlgorithmTask = {
   kind: 'algorithm', slug: 'partition', title: 'Partition', language: 'javascript',
-  description: `Реализуйте \`partition(array, callback)\`. Вызовите колбэк для каждого элемента и верните \`[trueArray, falseArray]\`: в первый массив попадают элементы с truthy-результатом, во второй — с falsey.
+  description: `Распределите элементы \`array\` по двум группам, сохраняя исходные значения и их порядок. Верните массив из двух массивов.
 
-Если колбэк не передан, разделяйте сами элементы по их truthy/falsey. Исходный массив менять нельзя. Служебную функцию \`checkPartition\` не изменяйте — она адаптирует колбэки для проверок платформы.`,
+1. Вызовите \`callback(element)\` для очередного элемента. Если результат в условии \`if\` даёт истину, положите сам элемент в первый массив, иначе во второй.
+2. Если \`callback\` не передали, проверяйте в \`if\` сам элемент.
+
+\`\`\`js
+partition([0, '0', false, 2])
+// [['0', 2], [0, false]]
+\`\`\`
+
+Число \`0\`, пустая строка, \`false\`, \`null\`, \`undefined\` и \`NaN\` дают ложь. Непустая строка \`'0'\` и даже пустой объект дают истину. Для пустого массива ответ \`[[], []]\`. Входной массив и служебную функцию \`checkPartition\` не меняйте.`,
   starterCode: `function partition(array, callback) {
 
 }

@@ -4,7 +4,11 @@ export const objectCreatePolyfill: AlgorithmTask = {
   kind: 'algorithm', slug: 'object-create-polyfill', title: 'Полифил Object.create', language: 'javascript',
   description: `Реализуйте \`objectCreate(prototype, properties)\` — аналог \`Object.create\`.
 
-Первый аргумент должен быть объектом или \`null\`, иначе породите \`TypeError\`. Новый объект обязан наследовать переданный прототип. Если передан второй аргумент, примените его как набор дескрипторов через \`Object.defineProperties\`.`,
+Первый аргумент должен быть объектом или \`null\`, иначе породите \`TypeError\`. Новый объект обязан наследовать переданный прототип. Если передан второй аргумент, примените его как набор дескрипторов через \`Object.defineProperties\`.
+
+Создайте пустой объект, установите ему прототип через \`Object.setPrototypeOf\` и верните этот объект. Когда первого аргумента нет или передано число, выполните \`throw new TypeError();\`.
+
+Дескриптор описывает значение свойства и его настройки. Например, \`{ x: { value: 42, enumerable: true } }\` во втором аргументе создаёт собственное свойство \`x\` со значением 42, видимое через \`Object.keys\`. Передайте весь набор в \`Object.defineProperties(объект, properties)\`.`,
   starterCode: `function objectCreate(prototype, properties) {
 
 }

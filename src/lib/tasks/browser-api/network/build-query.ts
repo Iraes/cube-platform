@@ -17,7 +17,9 @@ export const buildQuery: AlgorithmTask = {
 
 Экранирование обязательно. Запрос «cube platform» без него разорвёт адрес пробелом, а символы \`&\` и \`=\` внутри значения превратятся в лишние параметры — и сервер поймёт запрос не так, как вы задумали.
 
-Пригодятся \`Object.entries\`, \`filter\`, \`map\` и \`join\`.`,
+Пригодятся \`Object.entries\`, \`filter\`, \`map\` и \`join\`.
+
+Например, \`buildQuery({ q: 'a b', page: 0, tag: null })\` возвращает \`'q=a%20b&page=0'\`. Начальный знак \`?\` не нужен. Сохраняйте значения \`0\`, \`false\` и пустую строку. Вызов \`encodeURIComponent('a b')\` заменяет пробел на \`%20\`.`,
   starterCode: `function buildQuery(params) {
 
 }

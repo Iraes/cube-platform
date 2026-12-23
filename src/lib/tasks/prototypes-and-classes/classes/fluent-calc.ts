@@ -4,7 +4,16 @@ export const fluentCalc: AlgorithmTask = {
   kind: 'algorithm', slug: 'fluent-calc', title: 'Неизменяемый калькулятор', language: 'javascript',
   description: `Реализуйте класс \`Calc\` с методами \`add(value)\`, \`sub(value)\` и \`result()\`. Начальное значение конструктора по умолчанию равно нулю.
 
-\`add\` и \`sub\` должны поддерживать цепочки вызовов и возвращать **новый** экземпляр \`Calc\`, не изменяя предыдущий.`,
+\`add\` и \`sub\` должны поддерживать цепочки вызовов и возвращать **новый** экземпляр \`Calc\`, не изменяя предыдущий.
+
+Метод \`result()\` возвращает текущее число. Прибавление и вычитание должны работать и с отрицательными числами.
+
+\`\`\`js
+const start = new Calc(10);
+const end = start.add(3).sub(5);
+end.result()   // 8
+start.result() // 10
+\`\`\``,
   starterCode: `class Calc {
 
 }

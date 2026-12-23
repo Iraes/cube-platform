@@ -1,8 +1,8 @@
 /**
  * Прогон эталонных решений вводных задач через настоящий скрипт воркера.
  *
- * Проверяет две вещи сразу: эталон проходит все проверки, а пустая заготовка
- * не проходит ни одной — иначе задача ничего не требует от ученика.
+ * Эталон проходит все проверки, а одной заготовки для сдачи недостаточно.
+ * В первых уроках заполняем только те места, которые оставлены ученику.
  */
 import vm from 'node:vm';
 import { buildWorkerSource } from '@/lib/runner/workerHarness';
@@ -17,6 +17,7 @@ function toSource(value: unknown): string {
   if (value === null) return 'null';
   if (typeof value === 'number') return Number.isNaN(value) ? 'NaN' : String(value);
   if (typeof value === 'string' || typeof value === 'boolean') return JSON.stringify(value);
+  if (value instanceof Date) return 'new Date(' + value.getTime() + ')';
   if (Array.isArray(value)) return '[' + value.map(toSource).join(',') + ']';
   if (typeof value === 'object') {
     return '{' + Object.entries(value as Record<string, unknown>)
@@ -62,7 +63,86 @@ function helpersOnly(starter: string): string {
     .replace(/function\s+collectOrder\s*\(log\)\s*\{\s*\}/g, '');
 }
 
+const fillStarter: Record<string, (code: string) => string> = {
+  'swap-values': code => code.replace('  // Начните', '  let copy = a; a = b; b = copy;\n  // Начните'),
+  'safe-number': code => code.replace('let number;', 'let number = Number(value);'),
+  'default-to': code => code.replace('  return value;', `  if (value === undefined) return defaultValue;
+  if (Number.isNaN(value)) return defaultValue;
+  return value;`),
+  'round-to': code => code.replace('let result;', 'let result = Number(value.toFixed(digits));'),
+  'compare-with-precision': code => code
+    .replace('let distance;', 'let distance = Math.abs(a - b);')
+    .replace('let result;', 'let result = distance <= precision;'),
+  'capitalize-word': formatWord,
+  'capitalize': formatWord,
+  'stop-gninnipS-My-sdroW': code => code.replace('let result;', "let result = word.split('').reverse().join('');"),
+  'wrap-in-tag': code => code.replace('let result;', 'let result = `<${tag}>${text}</${tag}>`;'),
+  'wrap-in-paragraph': code => code.replace('let result;', 'let result = `<p>${line}</p>`;'),
+  'increment-counter': updateCounter,
+  'letters-count': updateCounter,
+  'final-grade': code => code.replace('  return 0;', `  if (exam > 90 || projects > 10) return 100;
+  if (exam > 75 && projects >= 5) return 90;
+  if (exam > 50 && projects >= 2) return 75;
+  return 0;`),
+  'single-fizzbuzz': code => code.replace('  return number;', `  if (number % 15 === 0) return 'FizzBuzz';
+  if (number % 3 === 0) return 'Fizz';
+  if (number % 5 === 0) return 'Buzz';
+  return number;`),
+  'arithmetic': code => code.replace('    default:', `    case 'subtract': return a - b;
+    case 'multiply': return a * b;
+    case 'divide': return a / b;
+    default:`),
+  'count-brackets': code => code.replace('  return count;', `  for (const ch of str) count += ch === '(' ? 1 : -1;
+  return count;`),
+  'balanced-brackets': code => code.replace('  return count === 0;', `  for (const ch of str) {
+    count += ch === '(' ? 1 : -1;
+    if (count < 0) return false;
+  }
+  return count === 0;`),
+  'find-all-idx': code => code.replace('  return indices;', `  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === value) indices.push(i);
+  }
+  return indices;`),
+  'create-usernames': code => code.replace('  // Верните массив пользователей с полем username.', "  return users.map(user => ({ ...user, username: user.firstName.toLowerCase() + user.lastName.slice(0, 1).toLowerCase() + (currentYear - user.age) }));"),
+  'count-chars': code => code.replace('    // Обновите counts[ch] для очередного символа.', '    if (counts[ch] === undefined) counts[ch] = 1; else counts[ch] += 1;'),
+  'filter-even': code => code.replace('    // Если n чётное, добавьте его в result.', '    if (n % 2 === 0) result.push(n);'),
+  'fizz-buzz': code => code.replace('    // Если нужно, замените value на подходящую строку.', "    if (i % 15 === 0) value = 'FizzBuzz'; else if (i % 3 === 0) value = 'Fizz'; else if (i % 5 === 0) value = 'Buzz';"),
+  'reverse-string': code => code.replace('  // Запишите в result перевёрнутую строку.', "  result = str.split('').reverse().join('');"),
+  'sum-two-numbers': code => code.replace('  // Присвойте переменной result сумму a и b.', '  result = a + b;'),
+};
+
+function formatWord(code: string) {
+  return code.replace('let result;', 'let result = word.slice(0, 1).toUpperCase() + word.slice(1).toLowerCase();');
+}
+
+function updateCounter(code: string) {
+  return code.replace(/if \(counter\[key\] === undefined\) \{[^}]*\} else \{[^}]*\}/,
+    'if (counter[key] === undefined) { counter[key] = 1; } else { counter[key] += 1; }');
+}
+
 const solutions: Record<string, string> = {
+  'numbers-by-parity': `function getNumbersByParity(data, parity) {
+    return data.filter(n => parity === 'even' ? n % 2 === 0 : n % 2 !== 0);
+  }`,
+  'most-senior': `function getMostSenior(humans) {
+    const max = Math.max(...humans.map(human => human.age));
+    return humans.filter(human => human.age === max);
+  }`,
+  'days-between-dates': `function getDaysBetweenDates(first, second) {
+    if (arguments.length < 2) throw new TypeError();
+    return Math.floor(Math.abs(new Date(first) - new Date(second)) / 86400000);
+  }`,
+  'format-date': `function formatDate(date) {
+    const pad = x => String(x).padStart(2, '0');
+    return [pad(date.getUTCDate()), pad(date.getUTCMonth() + 1), date.getUTCFullYear()].join('.');
+  }`,
+  'deep-equal': `function deepEqual(a, b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+    if (Array.isArray(a) !== Array.isArray(b)) return false;
+    const keys = Object.keys(a);
+    return keys.length === Object.keys(b).length && keys.every(k => Object.hasOwn(b, k) && deepEqual(a[k], b[k]));
+  }`,
   'to-positive-number': `function toPositiveNumber(value) {
     if (typeof value !== 'number' || Number.isNaN(value)) throw new TypeError('Ожидалось число');
     if (value < 0) throw new RangeError('Число не может быть отрицательным');
@@ -107,17 +187,18 @@ const solutions: Record<string, string> = {
 
 async function main() {
   let failed = 0;
-  for (const [slug, solution] of Object.entries(solutions)) {
+  for (const slug of [...Object.keys(fillStarter), ...Object.keys(solutions)]) {
     const task = getTask(slug) as AlgorithmTask | undefined;
     if (!task) { out('НЕТ ЗАДАЧИ ' + slug); failed += 1; continue; }
 
     const empty = await run(task.starterCode, task.tests);
     const emptyPassed = empty.results.filter((r: any) => r.passed).length;
 
-    const res = await run(helpersOnly(task.starterCode) + '\n' + solution, task.tests);
+    const code = fillStarter[slug]?.(task.starterCode) ?? (helpersOnly(task.starterCode) + '\n' + solutions[slug]);
+    const res = await run(code, task.tests);
     const bad = res.results.filter((r: any) => !r.passed);
 
-    if (res.error || bad.length > 0) {
+    if (res.error || bad.length > 0 || res.results.length !== task.tests.length) {
       failed += 1;
       out('\nFAIL ' + slug + (res.error ? '   ' + res.error.message : ''));
       for (const r of bad) out('   ✗ ' + r.name + '\n       ' + (r.error ?? 'получено: ' + JSON.stringify(r.actual)));

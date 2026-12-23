@@ -5,30 +5,35 @@ export const wrapInParagraph: AlgorithmTask = {
   slug: 'wrap-in-paragraph',
   title: 'Wrap in paragraph',
   language: 'javascript',
-  description: `На входе текст, разделённый переносами строк. Напишите функцию \`wrapInParagraph(text)\`, которая оборачивает каждую строку в тег \`<p>\` и возвращает результат одной строкой.
-
-Обратите внимание: лишних символов в результате быть не должно — ни пробелов, ни переносов между тегами. Только исходный текст и теги.
+  description: `Оберните каждую строку текста в теги \`<p>\` и \`</p>\`. Верните одну строку без пробелов и переносов между тегами. Пробелы внутри текста сохраните.
 
 \`\`\`js
-const text = \`Some
-simple multiline
-text\`;
-
-wrapInParagraph(text);
-// '<p>Some</p><p>simple multiline</p><p>text</p>'
-
-wrapInParagraph('some\\ntext');
-// '<p>some</p><p>text</p>'
+wrapInParagraph('раз\\nдва')
+// '<p>раз</p><p>два</p>'
+wrapInParagraph('')
+// '<p></p>'
+wrapInParagraph('а\\n\\nб')
+// '<p>а</p><p></p><p>б</p>'
 \`\`\`
 
-Пробелы внутри строки — часть текста, их трогать не нужно. Пустая строка на входе даёт \`<p></p>\`.
+**Допишите только одну функцию** — \`formatLine\`. В \`line\` уже лежит одна строка без переноса. Соберите абзац с помощью шаблонной строки и запишите его в \`result\`. Например, запись \`\${line}\` внутри обратных кавычек подставляет текст строки. Даже пустая строка получает пару тегов.
 
-Пригодятся \`split\`, \`map\` и \`join\`.`,
-  starterCode: `function wrapInParagraph(text) {
+Вторая функция уже готова. Символ \`\\n\` означает перенос строки. Вызов \`split('\\n')\` делит текст по переносам, \`map(formatLine)\` обрабатывает каждую часть, а \`join('')\` соединяет абзацы без разделителя.`,
+  starterCode: `function formatLine(line) {
+  let result;
+  // Запишите в result один абзац с тегами.
 
+  return result;
 }
+
+function wrapInParagraph(text) {
+  return text.split('\\n').map(formatLine).join('');
+}
+
+console.log(wrapInParagraph('раз\\nдва'));
 `,
   tests: [
+    { name: 'Пустая строка между переносами даёт отдельный абзац', fn: 'wrapInParagraph', input: ['а\n\nб'], expected: '<p>а</p><p></p><p>б</p>' },
     {
       name: "wrapInParagraph('Some\\nsimple multiline\\ntext') → '<p>Some</p><p>simple multiline</p><p>text</p>'",
       fn: 'wrapInParagraph',

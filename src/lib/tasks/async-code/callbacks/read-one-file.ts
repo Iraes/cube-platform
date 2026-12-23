@@ -2,7 +2,7 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const readOneFile: AlgorithmTask = {
   kind: 'algorithm', slug: 'read-one-file', title: 'Один вызов с колбэком', language: 'javascript',
-  description: `Ступенька к «Сумме размеров файлов». Там нужно согласовать **два** асинхронных вызова; здесь — один.
+  description: `Разминка перед задачей «Сумма размеров файлов». Здесь нужно узнать размер одного файла.
 
 Реализуйте \`readSize(name, getFileSize, onDone)\`. Функция \`getFileSize(name, callback)\` работает асинхронно: она не возвращает размер, а через какое-то время вызывает переданный ей \`callback\` с этим размером. Ваша задача — получить размер и вызвать \`onDone\` с ним.
 

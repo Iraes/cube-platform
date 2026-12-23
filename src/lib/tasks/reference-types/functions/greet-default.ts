@@ -1,7 +1,7 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const greetDefault: AlgorithmTask = {
   kind: 'algorithm', slug: 'greet-default', title: 'Параметр по умолчанию', language: 'javascript',
-  description: `Разминка на функции. Реализуйте \`greet(name, greeting)\`, которая возвращает строку вида \`«Привет, Аня!»\`.
+  description: `Разминка на функции. Реализуйте \`greet(name, greeting)\`, которая возвращает строку вида \`'Привет, Аня!'\` без кавычек вокруг текста.
 
 Второй параметр необязательный: если приветствие не передали, используйте \`'Привет'\`. Значение по умолчанию задаётся прямо в списке параметров — \`function greet(name, greeting = 'Привет')\`, отдельная проверка внутри не нужна.
 

@@ -3,7 +3,9 @@ export const getField: AlgorithmTask = {
   kind: 'algorithm', slug: 'get-field', title: 'Get Field', language: 'javascript',
   description: `Реализуйте \`getField(data, field)\`. Функция принимает массив объектов и строку-ключ, а возвращает новый массив значений этого поля.
 
-Если поля в объекте нет, в результате должен быть \`undefined\`. Если массив не передан, верните пустой массив.`,
+Если поля в объекте нет, в результате должен быть \`undefined\`. Если массив не передан, верните пустой массив.
+
+Для \`data = [{ age: 20 }, {}, { age: 18 }]\` и \`field = 'age'\` ожидается \`[20, undefined, 18]\`. Сохраните место каждого объекта. Внутри \`map\` прочитайте свойство через квадратные скобки \`item[field]\`.`,
   starterCode: `function getField(data, field) {
 
 }

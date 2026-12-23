@@ -67,6 +67,9 @@ export function ConsolePanel({ result, running, mode, isDemo = false }: Props) {
   const total = result?.results.length ?? 0;
   const allPassed = total > 0 && passed === total && !result?.error;
   const showTests = mode === "submit" && total > 0;
+  const missingValue = result?.results.some(
+    (item) => !item.passed && !item.error && item.actual === undefined && item.expected !== undefined,
+  );
 
   return (
     <section className="flex h-full min-h-0 flex-col bg-surface">
@@ -80,8 +83,8 @@ export function ConsolePanel({ result, running, mode, isDemo = false }: Props) {
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
         {!result && !running && (
           <p className="text-[13px] leading-relaxed text-faint">
-            «Запустить» — выполнить код и посмотреть вывод. «Отправить на проверку» — прогнать
-            тесты и засчитать задачу.
+            «Запустить» выполнит код из редактора и покажет вывод <code>console.log</code>.
+            «Отправить на проверку» запустит тесты с разными входными данными.
           </p>
         )}
 
@@ -116,6 +119,13 @@ export function ConsolePanel({ result, running, mode, isDemo = false }: Props) {
 
         {showTests && (
           <div>
+            {missingValue && (
+              <p className="mb-3 text-[13px] leading-relaxed text-muted">
+                Проверка получила <code>undefined</code>. Проверьте, присвоили ли вы значение
+                переменной и доходит ли выполнение до <code>return</code> с ответом. Команда{" "}
+                <code>console.log</code> только показывает значение в консоли.
+              </p>
+            )}
             <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-faint">
               Проверки
             </h3>

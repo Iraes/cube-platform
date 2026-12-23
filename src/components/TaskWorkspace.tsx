@@ -486,7 +486,7 @@ export function TaskWorkspace({
                 <span>{restoreLabel(draft.savedAt)}</span>
                 {draft.starterChanged && (
                   <span className="font-medium text-text">
-                    Каркас задачи обновился — сверьтесь с описанием
+                    Заготовка изменилась. Откройте «Посмотреть заготовку» под условием, чтобы сверить код.
                   </span>
                 )}
               </span>

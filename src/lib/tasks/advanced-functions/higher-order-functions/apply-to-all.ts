@@ -1,7 +1,7 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const applyToAll: AlgorithmTask = {
   kind: 'algorithm', slug: 'apply-to-all', title: 'Применить ко всем', language: 'javascript',
-  description: `Ступенька к \`Partition\`. Соберите собственный аналог \`map\`.
+  description: `Разминка перед задачей «Partition». Потренируйтесь вызывать переданную функцию для каждого элемента массива.
 
 Реализуйте \`applyToAll(values, callback)\`: пройдите по массиву, вызовите \`callback\` для каждого элемента и верните новый массив из результатов. Исходный массив изменять нельзя.
 

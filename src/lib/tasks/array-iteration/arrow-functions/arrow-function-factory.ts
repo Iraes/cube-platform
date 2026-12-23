@@ -4,7 +4,15 @@ export const arrowFunctionFactory: AlgorithmTask = {
   kind: 'algorithm', slug: 'arrow-function-factory', title: 'Фабрика множителей', language: 'javascript',
   description: `Напишите стрелочную функцию \`makeMultiplier(multiplier)\`. Она должна вернуть другую стрелочную функцию, которая принимает число и умножает его на сохранённый \`multiplier\`.
 
-Пример: \`makeMultiplier(3)(5) // 15\`. Служебную функцию проверки не изменяйте.`,
+Пример: \`makeMultiplier(3)(5) // 15\`. Служебную функцию проверки не изменяйте.
+
+Проверка смотрит и на синтаксис возвращённой функции. Используйте \`=>\` и для неё. Первый вызов запоминает множитель, второй передаёт число для умножения.
+
+\`\`\`js
+const twice = makeMultiplier(2);
+twice(4) // 8
+twice(7) // 14
+\`\`\``,
   starterCode: `const makeMultiplier = (multiplier) => {
 
 };

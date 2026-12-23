@@ -383,6 +383,11 @@ body {
   overflow-x: auto;
 }
 
+.prose-task pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .prose-task pre code,
 .prose-lesson pre code {
   padding: 0;

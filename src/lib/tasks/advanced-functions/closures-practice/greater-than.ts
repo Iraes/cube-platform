@@ -1,7 +1,7 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const greaterThan: AlgorithmTask = {
   kind: 'algorithm', slug: 'greater-than', title: 'Фабрика предикатов', language: 'javascript',
-  description: `Ступенька к \`Array Filters\`, где фабрик сразу три. Здесь одна.
+  description: `Разминка перед задачей «Array Filters». Здесь вы напишете одну функцию для отбора чисел.
 
 Реализуйте \`greaterThan(limit)\`: она возвращает **функцию**, которая проверяет, больше ли её аргумент, чем \`limit\`. Такую функцию можно сразу отдать в \`filter\`:
 
@@ -13,7 +13,9 @@ export const greaterThan: AlgorithmTask = {
 
 Граница не включается: значение, равное \`limit\`, не проходит.
 
-Служебную функцию не изменяйте.`,
+Служебную функцию не изменяйте.
+
+Например, \`const test = greaterThan(4)\` создаст проверку. Вызов \`test(4)\` даст \`false\`, а \`test(5)\` даст \`true\`. Метод \`filter\` оставит исходные элементы, для которых проверка вернула \`true\`.`,
   starterCode: `function greaterThan(limit) {
 
 }

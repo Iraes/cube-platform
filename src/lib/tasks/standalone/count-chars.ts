@@ -17,10 +17,18 @@ solution('');
 
 Ключ объекта — символ, значение — количество повторений. Порядок ключей не важен: проверка сравнивает объекты **по содержимому**, а не по ссылке.
 
-Для объекта удобны запись \`obj[key] = value\` и проверка \`obj[key] === undefined\`.`,
-  starterCode: `function solution(str) {
+Для объекта удобны запись \`obj[key] = value\` и проверка \`obj[key] === undefined\`.
 
+Готовый цикл перебирает все символы, включая пробелы. Здесь \`'А'\` и \`'а'\` — разные ключи. Для нового символа \`ch\` запишите в \`counts[ch]\` единицу, для знакомого прибавьте к прежнему значению один.`,
+  starterCode: `function solution(str) {
+  const counts = {};
+  for (const ch of str) {
+    // Обновите counts[ch] для очередного символа.
+  }
+  return counts;
 }
+
+console.log(solution('abba')); // { a: 2, b: 2 }
 `,
   tests: [
     { name: "solution('abba') → { a: 2, b: 2 }", input: ['abba'], expected: { a: 2, b: 2 } },

@@ -1,7 +1,7 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const createCounter: AlgorithmTask = {
   kind: 'algorithm', slug: 'create-counter', title: 'Счётчик на замыкании', language: 'javascript',
-  description: `Ступенька к \`Once\`. Классическая задача на замыкание.
+  description: `Разминка перед задачей «Once». Научимся сохранять значение между вызовами функции.
 
 Реализуйте \`createCounter()\`: она возвращает функцию, которая при каждом вызове выдаёт число на единицу больше предыдущего, начиная с единицы.
 

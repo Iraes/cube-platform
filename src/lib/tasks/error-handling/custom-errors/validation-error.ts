@@ -2,7 +2,7 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const validationError: AlgorithmTask = {
   kind: 'algorithm', slug: 'validation-error', title: 'Своя ошибка', language: 'javascript',
-  description: `Ступенька к задачам «Повторяемый запрос данных» и «Применение функций с отчётом». В обеих нужен собственный класс ошибки — сделаем его отдельно.
+  description: `Разминка перед задачами на обработку ошибок. Научимся создавать собственный класс ошибки.
 
 Создайте класс \`ValidationError\`, унаследованный от \`Error\`, и функцию \`validateAge(value)\`.
 
@@ -16,7 +16,9 @@ export const validationError: AlgorithmTask = {
 
 Зачем свой класс, когда есть обычный \`Error\`: по типу ошибку можно отличить от чужой. Вызывающий код напишет \`error instanceof ValidationError\` и обработает только свой случай, а всё остальное пробросит дальше. Со строковым сравнением сообщений так не выйдет — тексты меняются.
 
-Не забудьте задать \`name\`: по умолчанию у наследника он остаётся \`'Error'\`.`,
+Не забудьте задать \`name\`: по умолчанию у наследника он остаётся \`'Error'\`.
+
+Границы включены. Вызовы с числами 0 и 150 должны вернуть эти же числа. Строку \`'20'\` и значение \`NaN\` отклоните. Метод \`Number.isNaN(value)\` распознаёт \`NaN\`, хотя его тип равен \`'number'\`.`,
   starterCode: `class ValidationError extends Error {
 
 }

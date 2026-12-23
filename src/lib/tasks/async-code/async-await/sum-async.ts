@@ -2,7 +2,7 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const sumAsync: AlgorithmTask = {
   kind: 'algorithm', slug: 'sum-async', title: 'Два await подряд', language: 'javascript',
-  description: `Ступенька к задачам про повышение зарплат. Тот же приём, но на двух числах.
+  description: `Разминка перед задачей о повышении зарплат. Начнём с двух асинхронных запросов.
 
 Реализуйте \`sumAsync(api)\`: получите два числа через \`api.getFirst()\` и \`api.getSecond()\` — обе возвращают промисы — и верните их сумму.
 

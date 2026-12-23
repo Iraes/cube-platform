@@ -7,7 +7,9 @@ export const optionalChainingPath: AlgorithmTask = {
 
 Постарайтесь решить задачу рекурсивно.
 
-Служебные функции не изменяйте.`,
+Служебные функции не изменяйте.
+
+Например, \`optionalChaining({ a: { b: 0 } }, ['a', 'b'])\` вернёт \`0\`. Если найден \`null\` и путь закончился, верните \`null\`. При попытке пройти через него дальше верните \`undefined\`. Первый ключ берётся через \`chain[0]\`, оставшийся путь — через \`chain.slice(1)\`.`,
   starterCode: `function optionalChaining(obj, chain) {
 
 }

@@ -1,7 +1,7 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const thisBox: AlgorithmTask = {
   kind: 'algorithm', slug: 'this-box', title: 'Метод и this', language: 'javascript',
-  description: `Ступенька к \`Object Calculator\`. Разбираемся, что такое \`this\` внутри метода.
+  description: `Разминка перед задачей «Object Calculator». Посмотрим, как работает this внутри метода.
 
 Реализуйте \`createBox(value)\`: она возвращает объект со свойством \`value\` и двумя методами:
 

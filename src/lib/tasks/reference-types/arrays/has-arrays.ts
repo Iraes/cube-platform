@@ -1,7 +1,9 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const hasArrays: AlgorithmTask = {
   kind: 'algorithm', slug: 'has-arrays', title: 'Has Arrays', language: 'javascript',
-  description: `Реализуйте \`hasArrays(arr)\`. Верните \`true\`, если среди элементов входного массива есть хотя бы один массив, иначе \`false\`.`,
+  description: `Реализуйте \`hasArrays(arr)\`. Верните \`true\`, если среди элементов входного массива есть хотя бы один массив, иначе \`false\`.
+
+Проверяйте сами элементы через \`Array.isArray(value)\`. Пустой вложенный массив тоже считается. Например, \`hasArrays([1, []])\` вернёт \`true\`, а \`hasArrays([])\` и \`hasArrays([{ x: [] }])\` вернут \`false\`. Заглядывать внутрь объектов не нужно.`,
   starterCode: `function hasArrays(arr) {
 
 }

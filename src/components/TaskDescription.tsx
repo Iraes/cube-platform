@@ -29,7 +29,7 @@ export function TaskDescription({
   const backLabel = backTo?.label ?? (isDemo ? "Демо-доступ" : (moduleTitle ?? "Все модули"));
 
   return (
-    <section className="h-full overflow-y-auto bg-surface p-5">
+    <section className="h-full min-w-0 overflow-y-auto bg-surface p-5 [overflow-wrap:anywhere]">
       <div className="mb-4 flex items-center gap-2">
         <Link href={backHref} className="text-[13px] text-muted transition-colors hover:text-accent">
           ← {backLabel}
@@ -47,6 +47,18 @@ export function TaskDescription({
       {isDemo && <DemoNotice />}
 
       <Markdown text={task.description} />
+
+      <details className="mt-4 rounded-lg border border-border bg-bg px-3 py-2.5">
+        <summary className="cursor-pointer text-[13px] font-medium text-accent">
+          Посмотреть заготовку
+        </summary>
+        <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+          Здесь можно сверить имена и скопировать нужные строки. Ваш код в редакторе сохранится.
+        </p>
+        <pre className="mt-2 font-mono text-xs leading-relaxed whitespace-pre-wrap text-text">
+          {task.starterCode}
+        </pre>
+      </details>
 
       {nextStep && (
         <div className="mt-7 border-t border-border pt-5">

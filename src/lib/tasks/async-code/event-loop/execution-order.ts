@@ -2,7 +2,7 @@ import type { AlgorithmTask } from '@/lib/runner/types';
 
 export const executionOrder: AlgorithmTask = {
   kind: 'algorithm', slug: 'execution-order', title: 'Порядок выполнения', language: 'javascript',
-  description: `Ступенька к \`throttle\` и \`debounce\`. Обе построены на таймерах, и прежде чем ими управлять, полезно понять, когда код доходит до выполнения.
+  description: `Разминка перед задачами на throttle и debounce. Проследите, когда выполняется код, отложенный по таймеру.
 
 Реализуйте \`collectOrder(log)\` — четыре вызова \`log\`, записанные **строго в таком порядке**:
 

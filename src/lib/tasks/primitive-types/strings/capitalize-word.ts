@@ -1,14 +1,32 @@
 import type { AlgorithmTask } from '@/lib/runner/types';
 export const capitalizeWord: AlgorithmTask = {
   kind: 'algorithm', slug: 'capitalize-word', title: 'Слово с большой буквы', language: 'javascript',
-  description: `Ступенька к задаче \`Capitalize\`. Здесь всего одно слово: реализуйте \`capitalizeWord(word)\` — первая буква заглавная, остальные строчные.
+  description: `Разминка перед задачей «Capitalize». Измените регистр одного слова. Первая буква должна стать заглавной, все остальные — строчными. Для одной буквы верните её заглавный вариант, для пустой строки — пустую строку.
 
-Строку нельзя изменить по месту, \`word[0] = 'А'\` ничего не сделает. Соберите новую строку из двух кусков: первый символ и всё остальное. Пригодятся \`toUpperCase()\`, \`toLowerCase()\` и \`slice(1)\`.
+\`\`\`js
+capitalizeWord('мИР') // 'Мир'
+capitalizeWord('я')   // 'Я'
+capitalizeWord('')    // ''
+\`\`\`
 
-Разберётесь здесь — задача про целую фразу сведётся к тому же самому для каждого слова.`,
+Соберите новую строку из двух частей и запишите её в \`result\`.
+
+- \`word.slice(0, 1)\` берёт первый символ, а \`word.slice(1)\` — всё после него. Если символов нет, оба вызова дают пустую строку.
+- \`'м'.toUpperCase()\` даёт \`'М'\`, а \`'ИР'.toLowerCase()\` даёт \`'ир'\`.
+- Оператор \`+\` соединяет строки. Например, \`'М' + 'ир'\` даёт \`'Мир'\`.
+
+**Почему важна пустая строка**
+
+У пустой строки нет первого символа. Поэтому \`word[0]\` даст \`undefined\`, а вызов \`word[0].toUpperCase()\` закончится ошибкой \`TypeError\`. Метод \`slice(0, 1)\` в этом случае вернёт \`''\`. У пустой строки можно вызвать \`toUpperCase()\`, результатом снова будет \`''\`.`,
   starterCode: `function capitalizeWord(word) {
+  let result;
+  // Соберите слово и присвойте его переменной result.
 
+  return result;
 }
+
+console.log(capitalizeWord('мИР')); // 'Мир'
+console.log(capitalizeWord('')); // ''
 `,
   tests: [
     { name: "capitalizeWord('мир') → 'Мир'", fn: 'capitalizeWord', input: ['мир'], expected: 'Мир' },

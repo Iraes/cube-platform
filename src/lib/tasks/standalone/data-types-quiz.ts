@@ -39,14 +39,14 @@ export const dataTypesQuiz: QuizTask = {
       id: 'undefined-vs-null',
       text: 'Какие утверждения про null и undefined верны?',
       options: [
-        { id: 'auto', text: 'undefined появляется само: у необъявленного значения или у функции без return' },
+        { id: 'auto', text: 'Если объявить переменную через let без начального значения, в ней будет undefined' },
         { id: 'manual', text: 'null обычно ставит программист, чтобы сказать «пусто»' },
         { id: 'strict-equal', text: 'null === undefined' },
         { id: 'loose-equal', text: 'null == undefined' },
       ],
       correct: ['auto', 'manual', 'loose-equal'],
       explanation:
-        'При строгом сравнении null === undefined ложно: типы разные. А нестрогое null == undefined истинно — это особый случай в правилах приведения.',
+        'После let x; значение x равно undefined. Обращение к необъявленному имени вызовет ReferenceError. При строгом сравнении null === undefined ложно, потому что типы разные. А нестрогое null == undefined истинно — это особый случай в правилах приведения.',
     },
     {
       id: 'number-check',
