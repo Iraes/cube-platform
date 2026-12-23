@@ -1,9 +1,9 @@
 import { cache } from "react";
 import { asc, eq } from "drizzle-orm";
 import { batch, getDb } from "@/lib/db";
-import { courseBlocks, lessons, moduleTasks, modules } from "@/lib/db/schema";
+import { courseBlocks, courses, lessons, moduleTasks, modules } from "@/lib/db/schema";
 import { getTask } from "@/lib/tasks";
-import type { CourseBlock, Lesson, Module, Step } from "./types";
+import type { Course, CourseBlock, Lesson, Module, Step } from "./types";
 
 export * from "./types";
 
@@ -18,7 +18,7 @@ export const getModules = cache(async (): Promise<Module[]> => {
   const db = await getDb();
 
   const [moduleRows, lessonRows, taskRows] = await batch(db, [
-    db.select().from(modules).orderBy(asc(modules.position), asc(modules.createdAt)),
+    db.select().from(modules).orderBy(asc(modules.position), asc(modules.createdAt), asc(modules.id)),
     db.select().from(lessons).orderBy(asc(lessons.position), asc(lessons.createdAt)),
     db.select().from(moduleTasks).orderBy(asc(moduleTasks.position)),
   ]);
@@ -35,6 +35,7 @@ export const getModules = cache(async (): Promise<Module[]> => {
       slug: row.slug,
       title: row.title,
       description: row.description,
+      courseId: row.courseId,
       blockId: row.blockId,
       isDemoOnly: demoOnly,
       lessons: lessonRows
@@ -62,8 +63,41 @@ export const getCourseBlocks = cache(async (): Promise<CourseBlock[]> => {
   return db
     .select()
     .from(courseBlocks)
-    .orderBy(asc(courseBlocks.position), asc(courseBlocks.createdAt));
+    .orderBy(asc(courseBlocks.position), asc(courseBlocks.createdAt), asc(courseBlocks.id));
 });
+
+export const getCourses = cache(async (): Promise<Course[]> => {
+  const db = await getDb();
+  return db
+    .select({
+      id: courses.id,
+      slug: courses.slug,
+      title: courses.title,
+      description: courses.description,
+      position: courses.position,
+    })
+    .from(courses)
+    .orderBy(asc(courses.position), asc(courses.createdAt), asc(courses.id));
+});
+
+export const getCourseBySlug = cache(async (slug: string): Promise<Course | undefined> => {
+  const all = await getCourses();
+  return all.find((course) => course.slug === slug);
+});
+
+/** Модули курса в порядке их следования; витринные остаются в выборке */
+export function getCourseModules(all: Module[], courseId: string): Module[] {
+  return all.filter((module) => module.courseId === courseId);
+}
+
+/**
+ * Шаги всех модулей курса подряд — по ним считается процент на карточке.
+ * Разложение по блокам здесь не нужно: оно делает страницу курса, а прогресс
+ * от порядка блоков не зависит.
+ */
+export function getCourseSteps(courseModules: Module[]): Step[] {
+  return courseModules.flatMap((module) => getSteps(module));
+}
 
 export const getModuleBySlug = cache(async (slug: string): Promise<Module | undefined> => {
   const all = await getModules();

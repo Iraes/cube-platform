@@ -3,6 +3,7 @@ import type { SeedModule } from "@/lib/content/types";
 export const jsBasics: SeedModule = {
   slug: "js-basics",
   title: "Основы JavaScript",
+  isDemoOnly: true,
   description:
     "Переменные, типы данных и функции — минимум, без которого не написать ни одной программы. Сначала теория и видео, потом задачи на закрепление.",
   lessons: [

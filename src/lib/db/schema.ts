@@ -53,6 +53,19 @@ export const submissions = pgTable(
   (table) => [index("submissions_user_task_idx").on(table.userId, table.taskSlug)],
 );
 
+/**
+ * Курс — верхний уровень программы: JS Core, React, и так далее.
+ * На главной ученик выбирает именно курс, а не отдельный модуль.
+ */
+export const courses = pgTable("courses", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  description: text("description").notNull().default(""),
+  position: integer("position").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /** Блок курса объединяет несколько модулей в крупный этап обучения. */
 export const courseBlocks = pgTable("course_blocks", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -60,6 +73,7 @@ export const courseBlocks = pgTable("course_blocks", {
   title: text("title").notNull(),
   description: text("description").notNull().default(""),
   position: integer("position").notNull().default(0),
+  courseId: uuid("course_id").references(() => courses.id, { onDelete: "set null" }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -73,6 +87,13 @@ export const modules = pgTable("modules", {
   title: text("title").notNull(),
   description: text("description").notNull().default(""),
   position: integer("position").notNull().default(0),
+  /**
+   * Курс — основная привязка модуля: по ней строится страница курса и считается,
+   * пуст ли курс. `blockId` — только группировка внутри курса, поэтому модуль
+   * без блока всё равно остаётся в программе. Колонка может быть пустой у
+   * контента, заведённого до появления курсов, и у витринных модулей.
+   */
+  courseId: uuid("course_id").references(() => courses.id, { onDelete: "set null" }),
   blockId: uuid("block_id").references(() => courseBlocks.id, { onDelete: "set null" }),
   /**
    * Витринный модуль: не показывается в списке модулей на платформе,
@@ -168,4 +189,5 @@ export type UserRow = typeof users.$inferSelect;
 export type BugReportRow = typeof bugReports.$inferSelect;
 export type ModuleRow = typeof modules.$inferSelect;
 export type LessonRow = typeof lessons.$inferSelect;
+export type CourseRow = typeof courses.$inferSelect;
 export type CourseBlockRow = typeof courseBlocks.$inferSelect;

@@ -42,6 +42,8 @@ export type Module = {
   slug: string;
   title: string;
   description: string;
+  /** Курс, к которому относится модуль; по нему строится страница курса */
+  courseId: string | null;
   blockId: string | null;
   /** Сначала проходят уроки… */
   lessons: Lesson[];
@@ -58,6 +60,16 @@ export type Module = {
 };
 
 export type CourseBlock = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  position: number;
+  courseId: string | null;
+};
+
+/** Курс — верхний уровень программы: JS Core, React, … */
+export type Course = {
   id: string;
   slug: string;
   title: string;
@@ -81,6 +93,8 @@ export type SeedModule = {
   slug: string;
   title: string;
   description: string;
+  /** Витринный модуль: вне программы и курсов, открыт только в демо */
+  isDemoOnly?: boolean;
   lessons: { slug: string; title: string; summary: string; blocks: LessonBlock[] }[];
   taskSlugs: string[];
 };

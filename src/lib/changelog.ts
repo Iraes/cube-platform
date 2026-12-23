@@ -22,6 +22,19 @@ export type EditorShortcut = { keys: string; action: string; source: string };
  */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "2026-12-23",
+    dateLabel: "23 декабря 2026",
+    sections: [
+      {
+        title: "Программа",
+        items: [
+          "Главная теперь начинается с курсов: карточка курса с его прогрессом, внутри — блоки и модули.",
+          "Вся текущая программа собрана в курсе «JS Core».",
+        ],
+      },
+    ],
+  },
+  {
     version: "2026-11-27",
     dateLabel: "27 ноября 2026",
     sections: [

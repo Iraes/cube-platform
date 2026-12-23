@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ProgressBar } from "@/components/ProgressBar";
-import type { Module, Step } from "@/lib/content/types";
+import type { BackLink, Module, Step } from "@/lib/content/types";
 import type { UserProgress } from "@/lib/progress";
 import type { UserRole } from "@/lib/session";
 import { isStepUnlocked } from "@/lib/learningAccess";
@@ -11,6 +11,8 @@ type Props = {
   progress: UserProgress;
   /** Преподаватель и владелец видят все шаги: порядок нужен ученику */
   role?: UserRole;
+  /** Курс, из которого пришли; без него ведём на список курсов */
+  back?: BackLink;
 };
 
 function StepRow({ step, index, done }: { step: Step; index: number; done: boolean }) {
@@ -49,7 +51,7 @@ function StepRow({ step, index, done }: { step: Step; index: number; done: boole
   );
 }
 
-export function ModuleView({ module, steps, progress, role }: Props) {
+export function ModuleView({ module, steps, progress, role, back }: Props) {
   const solved = new Set(progress.solvedTasks);
   const read = new Set(progress.readLessons);
 
@@ -60,8 +62,11 @@ export function ModuleView({ module, steps, progress, role }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10">
-      <Link href="/" className="mb-5 inline-block text-[13px] text-muted transition-colors hover:text-accent">
-        ← Все модули
+      <Link
+        href={back?.href ?? "/"}
+        className="mb-5 inline-block text-[13px] text-muted transition-colors hover:text-accent"
+      >
+        ← {back?.label ?? "Все курсы"}
       </Link>
 
       <h1 className="mb-2 text-2xl font-semibold tracking-tight text-text">{module.title}</h1>

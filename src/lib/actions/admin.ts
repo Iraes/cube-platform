@@ -7,21 +7,27 @@ import { getDb } from "@/lib/db";
 import { bugReports } from "@/lib/db/schema";
 import {
   attachTask,
+  createCourse,
   createCourseBlock,
   createLesson,
   createModule,
   deleteLesson,
   deleteModule,
+  deleteCourse,
   deleteCourseBlock,
   detachTask,
   moveLesson,
   moveModule,
+  moveCourse,
   moveCourseBlock,
   moveTask,
+  setBlockCourse,
   setLessonDemo,
+  setModuleCourse,
   setModuleDemoOnly,
   setTaskDemo,
   setModuleBlock,
+  updateCourse,
   updateLesson,
   updateModule,
 } from "@/lib/db/content";
@@ -49,6 +55,7 @@ function refreshContent() {
   revalidatePath("/", "page");
   revalidatePath("/demo", "page");
   revalidatePath("/admin/modules", "page");
+  revalidatePath("/courses/[slug]", "page");
   revalidatePath("/modules/[slug]", "page");
   revalidatePath("/modules/[slug]/lessons/[lessonSlug]", "page");
   revalidatePath("/tasks/[slug]", "page");
@@ -64,13 +71,69 @@ function text(formData: FormData, key: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-// ---------- Модули ----------
+// ---------- Курсы ----------
+
+export async function createCourseAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+
+  const title = text(formData, "title");
+  if (!title) return { error: "Введите название курса" };
+
+  await createCourse({ title, description: text(formData, "description") });
+  refreshContent();
+  return { ok: `Курс «${title}» создан` };
+}
+
+/**
+ * Название и описание правятся прямо в списке. Пустое название не принимаем:
+ * курс без имени невозможно выбрать ни в списке, ни в адресной строке.
+ */
+export async function updateCourseAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+
+  const id = text(formData, "id");
+  const title = text(formData, "title");
+  if (!id || !title) return;
+
+  await updateCourse(id, {
+    title,
+    description: text(formData, "description"),
+    slug: text(formData, "slug"),
+  });
+  refreshContent();
+}
+
+export async function moveCourseAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+
+  const id = text(formData, "id");
+  const direction = text(formData, "direction") === "up" ? "up" : "down";
+  if (id) await moveCourse(id, direction);
+  refreshContent();
+}
+
+export async function deleteCourseAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+
+  // Слой записи не отдаёт непустой курс: вместе с ним пропали бы блоки,
+  // модули и прогресс учеников. Список курсов это учитывает и кнопку
+  // для наполненного курса просто не показывает.
+  const id = text(formData, "id");
+  if (id) await deleteCourse(id);
+  refreshContent();
+}
+
+// ---------- Блоки курса ----------
 
 export async function createCourseBlockAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   const title = text(formData, "title");
   if (!title) return { error: "Введите название блока" };
-  await createCourseBlock({ title, description: text(formData, "description") });
+  await createCourseBlock({
+    title,
+    description: text(formData, "description"),
+    courseId: text(formData, "courseId") || null,
+  });
   refreshContent();
   return { ok: "Блок создан" };
 }
@@ -90,11 +153,28 @@ export async function moveCourseBlockAction(formData: FormData): Promise<void> {
   refreshContent();
 }
 
+/** Перенос блока в другой курс утягивает за собой его модули — см. db/content */
+export async function setBlockCourseAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const blockId = text(formData, "blockId");
+  const courseId = text(formData, "courseId");
+  if (blockId) await setBlockCourse(blockId, courseId || null);
+  refreshContent();
+}
+
 export async function setModuleBlockAction(formData: FormData): Promise<void> {
   await requireAdmin();
   const moduleId = text(formData, "moduleId");
   const blockId = text(formData, "blockId");
   if (moduleId) await setModuleBlock(moduleId, blockId || null);
+  refreshContent();
+}
+
+export async function setModuleCourseAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const moduleId = text(formData, "moduleId");
+  const courseId = text(formData, "courseId");
+  if (moduleId) await setModuleCourse(moduleId, courseId || null);
   refreshContent();
 }
 
@@ -104,7 +184,11 @@ export async function createModuleAction(_prev: ActionState, formData: FormData)
   const title = text(formData, "title");
   if (!title) return { error: "Введите название модуля" };
 
-  const module = await createModule({ title, description: text(formData, "description") });
+  const module = await createModule({
+    title,
+    description: text(formData, "description"),
+    courseId: text(formData, "courseId") || null,
+  });
   refreshContent();
   redirect(`/admin/modules/${module.id}`);
 }

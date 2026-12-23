@@ -9,7 +9,7 @@
 // локальный PGlite, и аудит проверял бы не тот каталог, что видят ученики.
 import './env';
 import vm from 'node:vm';
-import { getCourseBlocks, getModules } from '@/lib/content';
+import { getCourseBlocks, getCourses, getModules } from '@/lib/content';
 import { buildWorkerSource } from '@/lib/runner/workerHarness';
 import { getTask, tasks } from '@/lib/tasks';
 import type { AlgorithmTask } from '@/lib/runner/types';
@@ -81,10 +81,11 @@ async function main() {
    */
   let blocks: Awaited<ReturnType<typeof getCourseBlocks>> = [];
   let modules: Awaited<ReturnType<typeof getModules>> = [];
+  let courses: Awaited<ReturnType<typeof getCourses>> = [];
   let contentAvailable = true;
 
   try {
-    [blocks, modules] = await Promise.all([getCourseBlocks(), getModules()]);
+    [blocks, modules, courses] = await Promise.all([getCourseBlocks(), getModules(), getCourses()]);
   } catch (error) {
     contentAvailable = false;
     out('Базу прочитать не удалось: ' + (error instanceof Error ? error.message.split('\n')[0] : String(error)));
@@ -92,6 +93,7 @@ async function main() {
   }
 
   const byBlock = new Map(blocks.map((b) => [b.id, b.title]));
+  const byCourse = new Map(courses.map((c) => [c.id, c.title]));
 
   /* ---------- 1. Каталог задач ---------- */
   const slugs = new Set<string>();
@@ -112,6 +114,19 @@ async function main() {
   for (const m of modules) {
     const label = (m.isDemoOnly ? 'витрина ' : '') + '«' + m.title + '»';
     if (!m.isDemoOnly && !m.blockId) add('замечание', label, 'модуль не входит ни в один блок курса');
+
+    // Страница программы строится по курсу модуля: без привязки модуль
+    // не покажется ни на одной странице, и ученик его не увидит
+    if (!m.isDemoOnly && !m.courseId) {
+      add('ошибка', label, 'модуль не отнесён ни к одному курсу — ученику недоступен');
+    }
+
+    if (!m.isDemoOnly && m.courseId && m.blockId) {
+      const block = blocks.find((b) => b.id === m.blockId);
+      if (block && block.courseId !== m.courseId) {
+        add('замечание', label, 'блок «' + block.title + '» относится к другому курсу — модуль уйдёт в «Другие модули»');
+      }
+    }
 
     for (const slug of m.taskSlugs) {
       if (!getTask(slug)) { add('ошибка', label, 'привязана несуществующая задача ' + slug); continue; }
@@ -154,6 +169,10 @@ async function main() {
   // Без базы список привязок пуст, и этот проход объявил бы «ничьими» все
   // задачи каталога разом — выводы здесь имеют смысл только с живым контентом
   if (contentAvailable) {
+    for (const block of blocks) {
+      if (!block.courseId) add('замечание', 'блок «' + block.title + '»', 'не отнесён ни к одному курсу');
+    }
+
     for (const task of tasks) {
       if (!attached.has(task.slug)) add('замечание', task.slug, 'не привязана ни к одному модулю — ученику недоступна');
       else if (!inLesson.has(task.slug)) add('замечание', task.slug, 'привязана к модулю, но не встречается ни в одном уроке');
@@ -178,13 +197,14 @@ async function main() {
   }
 
   /* ---------- отчёт ---------- */
-  out('Блоков: ' + blocks.length + ', модулей: ' + modules.length +
+  out('Курсов: ' + courses.length + ', блоков: ' + blocks.length + ', модулей: ' + modules.length +
       ', уроков: ' + modules.reduce((s, m) => s + m.lessons.length, 0) +
       ', задач в каталоге: ' + tasks.length);
   out('');
   for (const m of modules) {
     if (m.isDemoOnly) continue;
-    out('  ' + (m.blockId ? byBlock.get(m.blockId) : 'без блока') + ' / ' + m.title +
+    out('  ' + (m.courseId ? byCourse.get(m.courseId) : 'без курса') + ' / ' +
+        (m.blockId ? byBlock.get(m.blockId) : 'без блока') + ' / ' + m.title +
         '  — уроков ' + m.lessons.length + ', задач ' + m.taskSlugs.length);
   }
 

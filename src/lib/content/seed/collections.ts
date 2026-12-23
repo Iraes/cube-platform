@@ -3,6 +3,7 @@ import type { SeedModule } from "@/lib/content/types";
 export const collections: SeedModule = {
   slug: "collections",
   title: "Массивы и объекты",
+  isDemoOnly: true,
   description:
     "Структуры, в которых хранятся списки и записи: перебор массива, работа с ключами объекта.",
   lessons: [

@@ -2,10 +2,11 @@
 
 import { useActionState } from "react";
 import { createModuleAction, type ActionState } from "@/lib/actions/admin";
+import type { Course } from "@/lib/content/types";
 
 const INITIAL: ActionState = {};
 
-export function ModuleCreateForm() {
+export function ModuleCreateForm({ courses }: { courses: Course[] }) {
   const [state, formAction, pending] = useActionState(createModuleAction, INITIAL);
 
   return (
@@ -17,8 +18,19 @@ export function ModuleCreateForm() {
           name="title"
           placeholder="Название, например «Асинхронный JavaScript»"
           required
-          className="h-9 min-w-64 flex-1 rounded-md border border-border bg-bg px-3 text-[13.5px] text-text outline-none focus:border-accent"
+          className="h-9 min-w-56 flex-1 rounded-md border border-border bg-bg px-3 text-[13.5px] text-text outline-none focus:border-accent"
         />
+        <select
+          name="courseId"
+          className="h-9 min-w-44 rounded-md border border-border bg-bg px-2 text-[13.5px] text-text outline-none focus:border-accent"
+        >
+          <option value="">Без курса</option>
+          {courses.map((course) => (
+            <option key={course.id} value={course.id}>
+              {course.title}
+            </option>
+          ))}
+        </select>
         <button
           type="submit"
           disabled={pending}

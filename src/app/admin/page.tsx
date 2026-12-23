@@ -1,19 +1,22 @@
 import Link from "next/link";
-import { getModules } from "@/lib/content";
+import { getCourses, getModules } from "@/lib/content";
 import { listUsers } from "@/lib/db/users";
 import { tasks } from "@/lib/tasks";
 import { withPlural } from "@/lib/plural";
 
 export default async function AdminHome() {
-  const [modules, users] = await Promise.all([getModules(), listUsers()]);
+  const [modules, users, courses] = await Promise.all([getModules(), listUsers(), getCourses()]);
   const lessonCount = modules.reduce((sum, module) => sum + module.lessons.length, 0);
 
   const cards = [
     {
       href: "/admin/modules",
-      title: "Модули и уроки",
-      value: `${withPlural(modules.length, ["модуль", "модуля", "модулей"])}, ${withPlural(lessonCount, ["урок", "урока", "уроков"])}`,
-      hint: "Создать раздел, добавить видео и статьи, собрать порядок прохождения",
+      title: "Курсы, блоки и модули",
+      value: `${withPlural(courses.length, ["курс", "курса", "курсов"])} · ${withPlural(
+        modules.length,
+        ["модуль", "модуля", "модулей"],
+      )}, ${withPlural(lessonCount, ["урок", "урока", "уроков"])}`,
+      hint: "Завести курс, собрать блоки и модули, добавить видео и статьи",
     },
     {
       href: "/admin/users",
