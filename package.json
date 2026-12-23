@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "telegram": "tsx scripts/telegram.ts",
+    "verify:telegram": "tsx --test scripts/telegram/*.test.ts",
     "audit:content": "tsx scripts/audit-content.ts",
     "verify:warmups": "tsx scripts/verify-warmups.ts",
     "verify:async": "tsx scripts/verify-async-code.ts",
