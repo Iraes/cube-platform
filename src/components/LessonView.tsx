@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { AccordionBlock } from "@/components/AccordionBlock";
 import { BugReportButton } from "@/components/BugReportButton";
 import { DemoNotice } from "@/components/DemoNotice";
 import { LessonQuiz } from "@/components/LessonQuiz";
@@ -134,6 +135,10 @@ export function LessonView({
                 questions={block.questions}
               />
             );
+          }
+
+          if (block.type === "accordion") {
+            return <AccordionBlock key={index} title={block.title} items={block.items} />;
           }
 
           // Переход из теории сразу к практике

@@ -5,9 +5,24 @@ import type { QuizQuestion } from "@/lib/runner/types";
  * файлы в `seed/` — только стартовое наполнение при первом запуске.
  */
 
+export type AccordionItem = {
+  /** Заголовок карточки: обычно метод и путь, например «POST /auth/register» или просто название раздела */
+  title: string;
+  /** Короткая плашка слева: POST, GET, JS, curl и т. п. Необязательна */
+  badge?: string;
+  /** Короткое пояснение справа/под заголовком в свёрнутой строке */
+  summary?: string;
+  /** Содержимое раскрытой карточки — мини-markdown, как в text-блоке */
+  markdown: string;
+  /** Раскрыта ли карточка изначально */
+  open?: boolean;
+};
+
 export type LessonBlock =
   /** Текст урока в мини-markdown (абзацы, списки, `код`, ```блоки```) */
   | { type: "text"; markdown: string }
+  /** Раскрывающиеся карточки-аккордеон (как операции в Swagger): заголовок, плашка и мини-markdown внутри */
+  | { type: "accordion"; title?: string; items: AccordionItem[] }
   /** Видео проигрывается прямо на странице: YouTube, Vimeo, RuTube, VK или файл .mp4 */
   | { type: "video"; url: string; title?: string; note?: string }
   /** Ссылка на внешнюю статью — открывается в новой вкладке */

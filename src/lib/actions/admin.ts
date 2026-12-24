@@ -40,6 +40,7 @@ import {
 } from "@/lib/db/users";
 import { getTask } from "@/lib/tasks";
 import { requireAdmin } from "@/lib/session";
+import { parseAccordionBlock } from "@/lib/content/accordion";
 import type { LessonBlock } from "@/lib/content/types";
 import type { QuizQuestion } from "@/lib/runner/types";
 
@@ -329,6 +330,9 @@ function parseBlocks(raw: string): LessonBlock[] {
         source: typeof block.source === "string" ? block.source : undefined,
         note: typeof block.note === "string" ? block.note : undefined,
       });
+    } else if (block.type === "accordion") {
+      const accordion = parseAccordionBlock(block);
+      if (accordion) blocks.push(accordion);
     } else if (block.type === "quiz" && Array.isArray(block.questions)) {
       const questions = parseQuestions(block.questions);
       if (questions.length > 0) {

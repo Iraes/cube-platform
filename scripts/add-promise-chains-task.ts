@@ -93,7 +93,8 @@ async function main() {
       : b.type === "video" ? "видео — " + (b.title ?? "")
       : b.type === "article" ? "статья — " + b.title
       : b.type === "quiz" ? "тест — " + (b.title ?? "") + ", вопросов " + b.questions.length
-      : "задача — " + b.slug + (b.optional ? " (разминка)" : "");
+      : b.type === "task" ? "задача — " + b.slug + (b.optional ? " (разминка)" : "")
+      : "аккордеон — " + (b.title ?? "") + ", карточек " + b.items.length;
     console.log("  " + String(i + 1).padStart(2) + ". " + what);
   }
 }

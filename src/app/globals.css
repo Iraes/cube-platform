@@ -406,3 +406,32 @@ body {
 .prose-lesson {
   font-size: 15px;
 }
+
+/* ============ Аккордеон урока: карточки как операции в Swagger ============ */
+
+.accordion-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-item[open] {
+  border-color: var(--c-border-strong);
+}
+
+.accordion-item > summary .accordion-chevron {
+  transition: transform 150ms ease;
+}
+
+.accordion-item[open] > summary .accordion-chevron {
+  transform: rotate(90deg);
+}
+
+/* Внутри карточки код не переносится по словам, а прокручивается по горизонтали. */
+.accordion-body .prose-task pre {
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+.accordion-body .prose-task > :last-child {
+  margin-bottom: 0;
+}

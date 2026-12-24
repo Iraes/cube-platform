@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { AccordionBlockEditor } from "@/components/admin/AccordionBlockEditor";
 import { QuizBlockEditor, emptyQuestion } from "@/components/admin/QuizBlockEditor";
 import { saveLessonAction, type ActionState } from "@/lib/actions/admin";
 import type { Lesson, LessonBlock, LessonBlockType } from "@/lib/content/types";
@@ -18,6 +19,7 @@ const BLOCK_LABELS: Record<LessonBlockType, string> = {
   article: "Статья",
   task: "Задача",
   quiz: "Тест",
+  accordion: "Аккордеон",
 };
 
 type TaskOption = { slug: string; title: string };
@@ -27,6 +29,13 @@ function emptyBlock(type: LessonBlockType, tasks: TaskOption[]): LessonBlock {
   if (type === "video") return { type: "video", url: "", title: "" };
   if (type === "task") return { type: "task", slug: tasks[0]?.slug ?? "" };
   if (type === "quiz") return { type: "quiz", title: "", questions: [emptyQuestion()] };
+  if (type === "accordion") {
+    return {
+      type: "accordion",
+      title: "",
+      items: [{ title: "", badge: "", summary: "", markdown: "", open: false }],
+    };
+  }
   return { type: "article", url: "", title: "", source: "" };
 }
 
@@ -167,6 +176,21 @@ export function LessonEditor({
                   onChange={(event) => update(index, { note: event.target.value })}
                   placeholder="Пояснение под плеером (необязательно)"
                   className={inputClass}
+                />
+              </div>
+            )}
+
+            {block.type === "accordion" && (
+              <div className="space-y-3">
+                <input
+                  value={block.title ?? ""}
+                  onChange={(event) => update(index, { title: event.target.value })}
+                  placeholder="Заголовок блока над карточками (необязательно), например «Справочник API»"
+                  className={inputClass}
+                />
+                <AccordionBlockEditor
+                  items={block.items}
+                  onChange={(items) => update(index, { items })}
                 />
               </div>
             )}

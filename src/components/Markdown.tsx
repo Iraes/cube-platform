@@ -23,7 +23,9 @@ function renderInline(text: string): ReactNode {
 export function Markdown({ text }: { text: string }) {
   const blocks: ReactNode[] = [];
   // Нечётные сегменты — содержимое ```-блоков
-  const segments = text.split(/```(?:js|javascript|html)?\n?/);
+  // Язык после ``` может быть любым идентификатором (js, json, bash, html, …) или отсутствовать;
+  // содержимое блока кода выводится как есть.
+  const segments = text.split(/```[\w-]*\n?/);
 
   segments.forEach((segment, segmentIndex) => {
     if (segmentIndex % 2 === 1) {
