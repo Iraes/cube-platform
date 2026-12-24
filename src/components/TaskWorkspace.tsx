@@ -12,6 +12,7 @@ import { runCode } from "@/lib/runner";
 import type { CodeTask, ConsoleLine, RunMode, RunResult } from "@/lib/runner/types";
 import type { BackLink, Step } from "@/lib/content/types";
 import { postSubmission } from "@/lib/progressClient";
+import { EDITOR_SHORTCUTS } from "@/lib/changelog";
 import type { DraftLoad, StorageLike } from "@/lib/drafts";
 import {
   DRAFT_SAVE_DELAY_MS,
@@ -149,6 +150,8 @@ export function TaskWorkspace({
   const [storageBroken, setStorageBroken] = useState(false);
   // Баннер восстановления больше не нужен: «Сбросить» или код снова равен заготовке.
   const [restoreHidden, setRestoreHidden] = useState(false);
+  // Справка по горячим клавишам открывается кнопкой в панели редактора
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   // DOM-задачи: что сейчас крутится в превью и что оно успело вывести в консоль
   const [run, setRun] = useState<{ id: number; code: string } | null>(null);
@@ -433,12 +436,44 @@ export function TaskWorkspace({
             Сбросить
           </button>
 
-          <span className="ml-auto font-mono text-[11px] text-faint">
-            Ctrl+Enter · Ctrl+Shift+Enter
-          </span>
+          <button
+            type="button"
+            onClick={() => setShortcutsOpen((open) => !open)}
+            aria-expanded={shortcutsOpen}
+            aria-controls="editor-shortcuts"
+            title="Показать горячие клавиши редактора"
+            className={`ml-auto h-7 rounded-md border px-2.5 text-[12.5px] transition-colors ${
+              shortcutsOpen
+                ? "border-accent bg-accent-soft text-accent"
+                : "border-border text-muted hover:bg-hover hover:text-text"
+            }`}
+          >
+            Клавиши
+          </button>
 
           <BugReportButton contextKind="task" contextId={task.slug} contextTitle={task.title} />
         </div>
+
+        {shortcutsOpen && (
+          <div
+            id="editor-shortcuts"
+            role="region"
+            aria-label="Горячие клавиши редактора"
+            className="max-h-64 shrink-0 overflow-y-auto border-b border-border bg-bg px-3 py-2.5"
+          >
+            <h2 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-faint">
+              Горячие клавиши редактора
+            </h2>
+            <dl className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 text-[12.5px] leading-relaxed">
+              {EDITOR_SHORTCUTS.map((row) => (
+                <div key={row.keys} className="contents">
+                  <dt className="whitespace-nowrap font-mono text-text">{row.keys}</dt>
+                  <dd className="text-muted">{row.action}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
 
         {saveFailed && (
           <div className="shrink-0 border-b border-border bg-err-soft px-3 py-2 text-[12.5px] text-err">
