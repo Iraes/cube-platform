@@ -74,7 +74,7 @@ export default async function LessonPage({
       isDemo={!user}
       taskTitles={taskTitles}
       remainingTaskTitles={remainingTaskSlugs.map((taskSlug) => taskTitles[taskSlug] ?? taskSlug)}
-      blocks={toPublicBlocks(lesson.blocks)}
+      blocks={toPublicBlocks(lesson.blocks, user ? undefined : module.demoTaskSlugs)}
     />
   );
 }

@@ -8,7 +8,9 @@ export const linkPrototype: AlgorithmTask = {
 
 Стандартный способ — \`Object.setPrototypeOf(object, prototype)\`. Прототипом может быть и \`null\`: тогда цепочка обрывается, и объект перестаёт наследовать даже методы \`Object.prototype\`.
 
-Служебные функции не изменяйте.`,
+Служебные функции не изменяйте.
+
+Например, после \`linkPrototype(item, { color: 'red' })\` у ранее пустого объекта \`item\` выражение \`item.color\` даст \`'red'\`, а \`Object.keys(item)\` по-прежнему вернёт \`[]\`. Собственные поля, которые уже были у объекта, должны сохраниться.`,
   starterCode: `function linkPrototype(object, prototype) {
 
 }

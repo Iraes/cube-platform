@@ -38,19 +38,27 @@ export function toPublicQuestions(source: { questions: QuizQuestion[] }): Public
 
 /** Блок урока в том виде, в каком его можно отдать в браузер */
 export type PublicLessonBlock =
-  | Exclude<LessonBlock, { type: "quiz" }>
+  | Exclude<LessonBlock, { type: "quiz" | "task" }>
+  | (Extract<LessonBlock, { type: "task" }> & { requiresLogin: boolean })
+  | null
   | { type: "quiz"; title?: string; questions: PublicQuestion[] };
 
 /**
  * Убирает из блоков урока верные ответы. Блоки уходят в клиентский
  * компонент целиком, поэтому чистить нужно на сервере.
  */
-export function toPublicBlocks(blocks: LessonBlock[]): PublicLessonBlock[] {
-  return blocks.map((block) =>
-    block.type === "quiz"
-      ? { type: "quiz" as const, title: block.title, questions: toPublicQuestions(block) }
-      : block,
-  );
+export function toPublicBlocks(blocks: LessonBlock[], demoTasks?: string[]): PublicLessonBlock[] {
+  return blocks.map((block) => {
+    // Сохраняем позиции блоков для проверки тестов по индексу в исходном уроке.
+    if (block.type === "video" && !block.url.trim()) return null;
+    if (block.type === "task") {
+      return { ...block, requiresLogin: demoTasks !== undefined && !demoTasks.includes(block.slug) };
+    }
+    if (block.type === "quiz") {
+      return { type: "quiz", title: block.title, questions: toPublicQuestions(block) };
+    }
+    return block;
+  });
 }
 
 function sameSet(a: string[], b: string[]): boolean {

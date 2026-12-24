@@ -111,6 +111,7 @@ export function LessonView({
 
       <div className="space-y-7">
         {blocks.map((block, index) => {
+          if (!block) return null;
           if (block.type === "text") {
             return (
               <div key={index} className="prose-lesson text-muted">
@@ -147,16 +148,17 @@ export function LessonView({
               >
                 <div className="min-w-0 flex-1">
                   <p className="text-[14.5px] font-medium text-text">{title}</p>
+                  {block.optional && (
+                    <p className="mt-0.5 text-[13px] text-muted">Необязательная разминка. Её можно пропустить.</p>
+                  )}
                   {block.note && <p className="mt-0.5 text-[13px] text-muted">{block.note}</p>}
                 </div>
                 <Link
-                  // from — чтобы со страницы задачи можно было вернуться
-                  // в этот урок, а «дальше» вело к следующему уроку
-                  href={`/tasks/${moduleSlug}/${lessonSlug}/${block.slug}`}
+                  href={block.requiresLogin ? "/login" : `/tasks/${moduleSlug}/${lessonSlug}/${block.slug}`}
                   prefetch={false}
                   className="h-9 shrink-0 rounded-md bg-accent px-4 text-[13.5px] font-semibold leading-9 text-accent-fg transition-colors hover:bg-accent-strong"
                 >
-                  Решать задачу →
+                  {block.requiresLogin ? "Войдите, чтобы решать →" : "Решать задачу →"}
                 </Link>
               </div>
             );

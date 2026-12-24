@@ -104,7 +104,9 @@ const fillStarter: Record<string, (code: string) => string> = {
   }
   return indices;`),
   'create-usernames': code => code.replace('  // Верните массив пользователей с полем username.', "  return users.map(user => ({ ...user, username: user.firstName.toLowerCase() + user.lastName.slice(0, 1).toLowerCase() + (currentYear - user.age) }));"),
-  'count-chars': code => code.replace('    // Обновите counts[ch] для очередного символа.', '    if (counts[ch] === undefined) counts[ch] = 1; else counts[ch] += 1;'),
+  'count-chars': code => code
+    .replace('// Запишите первое появление символа.', 'counts[ch] = 1;')
+    .replace('// Увеличьте счётчик символа на один.', 'counts[ch] += 1;'),
   'filter-even': code => code.replace('    // Если n чётное, добавьте его в result.', '    if (n % 2 === 0) result.push(n);'),
   'fizz-buzz': code => code.replace('    // Если нужно, замените value на подходящую строку.', "    if (i % 15 === 0) value = 'FizzBuzz'; else if (i % 3 === 0) value = 'Fizz'; else if (i % 5 === 0) value = 'Buzz';"),
   'reverse-string': code => code.replace('  // Запишите в result перевёрнутую строку.', "  result = str.split('').reverse().join('');"),
